@@ -1,0 +1,66 @@
+* {
+  
+  box-sizing: border-box;
+}
+
+nav {
+  border: 1px solid black;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center; /* centra verticalmente */
+  gap: 5px;
+  height: 2.5em; /* un poco más alto para mejor centrado */
+}
+
+nav div {
+  color: blue;
+  width: 100px;              /* todas las opciones mismo ancho */
+  display: flex;
+  justify-content: center;   /* centra texto horizontal */
+  align-items: center;       /* centra texto vertical */
+  border: 1px solid black;
+}
+
+.menu {
+  flex-direction: column;
+  align-items: center;
+  position: relative; /* para el menú desplegable */
+}
+
+ul {
+  visibility: hidden;
+  margin: 0; /* elimina margen por defecto */
+  padding: 0; /* elimina sangría por defecto */
+  list-style: none; /* sin bullets */
+  background-color: #fff;
+  position: absolute;
+  width: 100%;
+  top: 100%;
+  left: 0;
+  border: none;
+}
+
+li {
+  padding: 5px 10px;
+  cursor: pointer;
+  width: 101%;
+  box-sizing: border-box;
+  border: 1px solid black;
+}
+
+
+.lista {
+  position: absolute;
+  left: -1px;       /* compensar el borde del menú */
+  top: 100%;
+  width: calc(100% + 2px); /* sumar los bordes */
+    opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none; /* evita clicks cuando está oculta */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.menu:hover .lista {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
